@@ -1,0 +1,696 @@
+/* ═══════════════════════════════════════════════════
+   ◈ CALC — style.css
+   Liquid Obsidian Glass — defined beauty
+═══════════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── Design Tokens ── */
+:root {
+  /* Core palette — volcanic obsidian */
+  --void:       #02020a;
+  --deep:       #06060f;
+  --surface:    #0c0c1a;
+  --raised:     #111122;
+  --border:     #1c1c32;
+  --shimmer:    #ffffff09;
+
+  /* Iridescent aurora accents */
+  --aurora-1:   #6644ff;   /* deep violet    */
+  --aurora-2:   #aa44ff;   /* amethyst       */
+  --aurora-3:   #ff44aa;   /* rose           */
+  --aurora-4:   #44aaff;   /* sapphire       */
+  --gold:       #ffcc66;
+
+  /* Text hierarchy */
+  --t-primary:  #f8f4ff;
+  --t-muted:    #4a4a7a;
+  --t-ghost:    #2a2a4a;
+
+  /* Semantic roles */
+  --c-op:       var(--aurora-2);
+  --c-del:      var(--aurora-3);
+  --c-fn:       #7777aa;
+
+  /* Glows */
+  --glow-op:    #aa44ff33;
+  --glow-eq:    #6644ff55;
+  --glow-del:   #ff44aa22;
+
+  /* Safe areas (notch / home bar) */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+/* ═══════════════════════════════════════════════
+   BODY
+═══════════════════════════════════════════════ */
+body {
+  background: var(--void);
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+/* ═══════════════════════════════════════════════
+   AURORA BACKGROUND
+═══════════════════════════════════════════════ */
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  animation: auroraFloat linear infinite alternate;
+}
+
+.aurora-blob:nth-child(1) {
+  width: 500px; height: 400px;
+  background: radial-gradient(circle, #6644ff18, transparent 70%);
+  top: -10%; left: -15%;
+  animation-duration: 12s;
+  animation-delay: 0s;
+}
+
+.aurora-blob:nth-child(2) {
+  width: 400px; height: 500px;
+  background: radial-gradient(circle, #aa44ff14, transparent 70%);
+  bottom: -10%; right: -10%;
+  animation-duration: 15s;
+  animation-delay: -4s;
+}
+
+.aurora-blob:nth-child(3) {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #ff44aa10, transparent 70%);
+  top: 40%; left: 60%;
+  animation-duration: 18s;
+  animation-delay: -8s;
+}
+
+@keyframes auroraFloat {
+  0%   { opacity: 0.4; transform: translateZ(0) translate(0, 0); }
+  100% { opacity: 0.9; transform: translateZ(0) translate(20px, -15px); }
+}
+
+/* ── Film grain overlay ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px;
+}
+
+/* ═══════════════════════════════════════════════
+   WRAPPER & ENTRY ANIMATION
+═══════════════════════════════════════════════ */
+.calc-wrapper {
+  position: relative;
+  z-index: 10;
+  animation: entrance .7s cubic-bezier(.16, 1, .3, 1) both;
+  padding-bottom: var(--safe-b);
+  padding-top: calc(var(--safe-t) / 2);
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(.91) rotateX(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CALCULATOR SHELL
+═══════════════════════════════════════════════ */
+.calc {
+  width: min(370px, 96vw);
+  background: linear-gradient(160deg, #0e0e22 0%, #070712 50%, #0a0a18 100%);
+  border-radius: 42px;
+  border: 1px solid var(--border);
+  position: relative;
+  transform: translateZ(0);
+  box-shadow:
+    0 0 0 1px #ffffff0b inset,
+    0 0 0 1px #00000080,
+    0 2px 4px  #00000080,
+    0 8px 24px #00000070,
+    0 30px 70px  #00000060,
+    0 60px 120px #00000040,
+    0 0 100px #6644ff18;
+}
+
+/* Top edge gloss */
+.calc::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 6%; right: 6%; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    #ffffff1a 30%,
+    #ffffff2e 50%,
+    #ffffff1a 70%,
+    transparent 100%
+  );
+  border-radius: 50%;
+}
+
+/* Side reflection */
+.calc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg,
+    #ffffff05 0%,
+    transparent 40%,
+    transparent 60%,
+    #6644ff05 100%
+  );
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   DISPLAY
+═══════════════════════════════════════════════ */
+.display {
+  padding: 32px 28px 24px;
+  background: linear-gradient(180deg, transparent 0%, #040410 60%, #060614 100%);
+  border-radius: 42px 42px 0 0;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scanline texture */
+.display::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    #ffffff03 3px,
+    #ffffff03 4px
+  );
+  pointer-events: none;
+}
+
+/* Aurora separator line */
+.display::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 5%; right: 5%; height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    #6644ff60 30%,
+    #aa44ff80 50%,
+    #6644ff60 70%,
+    transparent
+  );
+  box-shadow: 0 0 12px #6644ff40;
+}
+
+/* Status bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--t-ghost);
+  transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.dot.on {
+  background: var(--aurora-1);
+  box-shadow: 0 0 8px var(--aurora-1), 0 0 16px #6644ff55;
+  transform: scale(1.2);
+}
+
+.dot.on2 {
+  background: var(--aurora-2);
+  box-shadow: 0 0 8px var(--aurora-2), 0 0 16px #aa44ff55;
+  transform: scale(1.2);
+}
+
+.dot.on3 {
+  background: var(--aurora-3);
+  box-shadow: 0 0 8px var(--aurora-3), 0 0 16px #ff44aa55;
+  transform: scale(1.2);
+}
+
+.label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  color: var(--t-ghost);
+  text-transform: uppercase;
+}
+
+/* History line */
+#hist {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--t-muted);
+  text-align: right;
+  min-height: 22px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity .2s ease;
+  letter-spacing: .03em;
+}
+
+/* Main result */
+#res {
+  font-family: 'DM Mono', monospace;
+  font-size: 54px;
+  font-weight: 400;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  transform: translateZ(0);
+  transition: font-size .12s cubic-bezier(.4, 0, .2, 1);
+
+  /* Iridescent gradient text */
+  background: linear-gradient(135deg,
+    #ffffff 0%,
+    #f0e8ff 40%,
+    #d8ccff 70%,
+    #c4b4ff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#res.sm {
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+
+#res.xs {
+  font-size: 26px;
+  letter-spacing: 0;
+}
+
+#res.err {
+  background: linear-gradient(135deg, #ff6aaa, #ff3388);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+#res.flash {
+  animation: resultFlash .22s ease;
+}
+
+@keyframes resultFlash {
+  0%, 100% { opacity: 1; }
+  40%       { opacity: .2; transform: scale(.98); }
+}
+
+/* ═══════════════════════════════════════════════
+   BUTTON GRID
+═══════════════════════════════════════════════ */
+.btns {
+  padding: 20px 22px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  align-items: center;
+}
+
+/* ═══════════════════════════════════════════════
+   BASE BUTTON — circular jewel
+═══════════════════════════════════════════════ */
+.btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+
+  /* GPU layer — zero paint lag */
+  transform: translateZ(0);
+  will-change: transform;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Visual ring inside button */
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+
+  background: radial-gradient(circle at 35% 30%, #1e1e38 0%, #0e0e20 60%, #080814 100%);
+  border: 1px solid #1e1e3a;
+
+  box-shadow:
+    0 0 0 1px #ffffff07 inset,
+    0 1px 0  #ffffff10 inset,
+    0 -1px 0 #00000060 inset,
+    0 4px 12px #00000060,
+    0 8px 24px #00000040,
+    0 1px 2px  #00000090;
+
+  transition: box-shadow .15s ease, filter .1s ease;
+  overflow: hidden;
+}
+
+/* Top gloss ellipse */
+.ring::before {
+  content: '';
+  position: absolute;
+  top: -5%; left: -5%;
+  width: 70%; height: 55%;
+  background: radial-gradient(ellipse at 40% 30%, #ffffff13 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-20deg);
+}
+
+/* Bottom underglow */
+.ring::after {
+  content: '';
+  position: absolute;
+  bottom: 5%; left: 10%; right: 10%;
+  height: 30%;
+  background: radial-gradient(ellipse, #ffffff05 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── INSTANT press — no transition ── */
+.btn.p .ring {
+  transform: scale(.875);
+  filter: brightness(1.5);
+  box-shadow:
+    0 0 0 1px #ffffff11 inset,
+    0 1px 0  #ffffff18 inset,
+    0 2px 6px #00000060,
+    0 0 20px var(--press-glow, #6644ff33);
+}
+
+.btn.p {
+  transition: none;
+}
+
+.btn.p .ring {
+  transition: transform 0s, filter 0s, box-shadow 0s;
+}
+
+/* Release spring bounce */
+.btn.release .ring {
+  animation: spring .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes spring {
+  0%   { transform: scale(.875); }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════════════
+   BUTTON VARIANTS
+═══════════════════════════════════════════════ */
+
+/* Numbers — cool obsidian */
+.num { --press-glow: #6644ff22; }
+.num .ring {
+  background: radial-gradient(circle at 35% 25%, #181830 0%, #0d0d1e 55%, #07070f 100%);
+  border-color: #1a1a30;
+  color: var(--t-primary);
+}
+
+/* Operators — violet jewel */
+.op { --press-glow: #aa44ff44; }
+.op .ring {
+  background: radial-gradient(circle at 35% 25%, #22103c 0%, #160a28 55%, #0a0518 100%);
+  border-color: #2e1550;
+  color: var(--aurora-2);
+  font-size: 26px;
+  box-shadow:
+    0 0 0 1px #aa44ff10 inset,
+    0 1px 0  #aa44ff18 inset,
+    0 -1px 0 #00000060 inset,
+    0 4px 12px #00000060,
+    0 8px 24px #1a0a3020,
+    0 0 30px   #aa44ff10;
+}
+
+/* Active operator — fully lit */
+.op.hi .ring {
+  background: radial-gradient(circle at 35% 25%, #4422aa 0%, #2a1480 55%, #18085a 100%);
+  border-color: #6633cc;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px #aa88ff25 inset,
+    0 1px 0  #aa88ff35 inset,
+    0 -1px 0 #00000060 inset,
+    0 4px 16px #00000060,
+    0 0 30px   var(--glow-op),
+    0 0 60px   #6644ff22;
+}
+
+/* Function buttons */
+.fn { --press-glow: #ff44aa22; }
+.fn .ring {
+  background: radial-gradient(circle at 35% 25%, #1a0e28 0%, #100820 55%, #070410 100%);
+  border-color: #221040;
+  color: var(--c-fn);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* AC — danger glass */
+.clr { --press-glow: #ff44aa33; }
+.clr .ring {
+  background: radial-gradient(circle at 35% 25%, #2a0818 0%, #180410 55%, #0a0208 100%);
+  border-color: #3a0820;
+  color: var(--aurora-3);
+  box-shadow:
+    0 0 0 1px #ff44aa08 inset,
+    0 1px 0  #ff44aa14 inset,
+    0 -1px 0 #00000060 inset,
+    0 4px 12px #00000060,
+    0 0 20px   #ff44aa08;
+}
+
+/* Delete */
+.del { --press-glow: #ff44aa22; }
+.del .ring {
+  color: var(--aurora-3);
+  font-size: 18px;
+}
+
+/* Percent */
+.pct .ring {
+  color: #8888bb;
+  font-size: 15px;
+}
+
+/* Equals — the crown jewel */
+.eq { --press-glow: #6644ff66; }
+.eq .ring {
+  background: radial-gradient(circle at 35% 25%, #5530cc 0%, #3318aa 40%, #1a0870 100%);
+  border-color: #6644ff55;
+  color: #fff;
+  font-size: 28px;
+  box-shadow:
+    0 0 0 1px #9966ff25 inset,
+    0 1px 0  #9966ff30 inset,
+    0 -1px 0 #00000080 inset,
+    0 4px 16px  #00000070,
+    0 8px 32px  #00000050,
+    0 0 40px    var(--glow-eq),
+    0 0 80px    #6644ff18;
+}
+
+/* Equals pulse animation */
+.eq .ring::after {
+  background: radial-gradient(circle at 50% 80%, #9966ff15 0%, transparent 70%);
+  animation: eqPulse 3s ease-in-out infinite;
+}
+
+@keyframes eqPulse {
+  0%, 100% { opacity: .5; }
+  50%       { opacity: 1; }
+}
+
+/* Zero button — pill shape spanning 2 columns */
+.zero {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.zero .ring {
+  border-radius: 999px;
+  justify-content: flex-start;
+  padding-left: 30px;
+  font-size: 20px;
+}
+
+.zero .ring::before {
+  width: 40%;
+  left: -2%;
+  background: radial-gradient(ellipse at 30% 30%, #ffffff10 0%, transparent 70%);
+}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px calc(20px + var(--safe-b));
+}
+
+.f-pip {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--t-ghost);
+}
+
+.f-pip:nth-child(2) {
+  width: 20px; height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--aurora-1), var(--aurora-2));
+  box-shadow: 0 0 8px #6644ff55;
+}
+
+/* ═══════════════════════════════════════════════
+   RIPPLE
+═══════════════════════════════════════════════ */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff22 0%, transparent 70%);
+  transform: scale(0);
+  pointer-events: none;
+  animation: rippleOut .5s ease forwards;
+}
+
+@keyframes rippleOut {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   PWA INSTALL BANNER (optional)
+═══════════════════════════════════════════════ */
+#install-banner {
+  position: fixed;
+  bottom: calc(20px + var(--safe-b));
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: linear-gradient(135deg, #1a1a30, #0e0e20);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 32px #00000080, 0 0 0 1px #ffffff08 inset;
+  z-index: 100;
+  transition: transform .4s cubic-bezier(.16, 1, .3, 1);
+  white-space: nowrap;
+}
+
+#install-banner.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+#install-banner span {
+  font-size: 13px;
+  color: var(--t-muted);
+  font-family: 'Outfit', sans-serif;
+}
+
+#install-btn {
+  background: linear-gradient(135deg, var(--aurora-1), var(--aurora-2));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: .04em;
+}
+
+#dismiss-btn {
+  background: none;
+  border: none;
+  color: var(--t-ghost);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 4px;
+}

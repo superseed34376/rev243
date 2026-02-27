@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#02020a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="◈ CALC">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="CALC">
+  <meta name="description" content="Ein wunderschöner Taschenrechner aus poliertem Obsidian-Glas">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="◈ CALC">
+  <meta property="og:description" content="Liquid Obsidian Glass Calculator">
+  <meta property="og:type" content="website">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Apple Touch Icons -->
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;500;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <title>◈ CALC</title>
+</head>
+<body>
+
+  <!-- ── Atmosphere ── -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ── Calculator ── -->
+  <div class="calc-wrapper">
+    <div class="calc" role="application" aria-label="Taschenrechner">
+
+      <!-- Display -->
+      <div class="display">
+        <div class="status-bar">
+          <div class="dots" aria-hidden="true">
+            <div class="dot on" id="d0"></div>
+            <div class="dot"    id="d1"></div>
+            <div class="dot"    id="d2"></div>
+          </div>
+          <span class="label">◈ calc</span>
+        </div>
+        <div id="hist" aria-live="polite" aria-label="Rechenhistorie">&nbsp;</div>
+        <div id="res"  aria-live="assertive" aria-label="Ergebnis" role="status">0</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btns" id="btns" role="group" aria-label="Taschenrechner-Tasten">
+
+        <!-- Row 1: Funktionen + Operatoren -->
+        <button class="btn fn clr" data-a="ac" id="acBtn" aria-label="Alles löschen">
+          <span class="ring">AC</span>
+        </button>
+        <button class="btn fn pct" data-a="pct" aria-label="Prozent">
+          <span class="ring">%</span>
+        </button>
+        <button class="btn fn del" data-a="del" aria-label="Löschen">
+          <span class="ring">⌫</span>
+        </button>
+        <button class="btn op" data-op="÷" data-a="op" aria-label="Dividieren">
+          <span class="ring">÷</span>
+        </button>
+
+        <!-- Row 2 -->
+        <button class="btn num" data-a="n" data-v="7" aria-label="7"><span class="ring">7</span></button>
+        <button class="btn num" data-a="n" data-v="8" aria-label="8"><span class="ring">8</span></button>
+        <button class="btn num" data-a="n" data-v="9" aria-label="9"><span class="ring">9</span></button>
+        <button class="btn op"  data-op="×" data-a="op" aria-label="Multiplizieren">
+          <span class="ring">×</span>
+        </button>
+
+        <!-- Row 3 -->
+        <button class="btn num" data-a="n" data-v="4" aria-label="4"><span class="ring">4</span></button>
+        <button class="btn num" data-a="n" data-v="5" aria-label="5"><span class="ring">5</span></button>
+        <button class="btn num" data-a="n" data-v="6" aria-label="6"><span class="ring">6</span></button>
+        <button class="btn op"  data-op="−" data-a="op" aria-label="Subtrahieren">
+          <span class="ring">−</span>
+        </button>
+
+        <!-- Row 4 -->
+        <button class="btn num" data-a="n" data-v="1" aria-label="1"><span class="ring">1</span></button>
+        <button class="btn num" data-a="n" data-v="2" aria-label="2"><span class="ring">2</span></button>
+        <button class="btn num" data-a="n" data-v="3" aria-label="3"><span class="ring">3</span></button>
+        <button class="btn op"  data-op="+" data-a="op" aria-label="Addieren">
+          <span class="ring">+</span>
+        </button>
+
+        <!-- Row 5 -->
+        <button class="btn num zero" data-a="n" data-v="0" aria-label="0">
+          <span class="ring">0</span>
+        </button>
+        <button class="btn num" data-a="dot" aria-label="Dezimalkomma">
+          <span class="ring">·</span>
+        </button>
+        <button class="btn eq" data-a="eq" aria-label="Gleich">
+          <span class="ring">=</span>
+        </button>
+
+      </div><!-- /.btns -->
+
+      <div class="footer" aria-hidden="true">
+        <div class="f-pip"></div>
+        <div class="f-pip"></div>
+        <div class="f-pip"></div>
+      </div>
+
+    </div><!-- /.calc -->
+  </div><!-- /.calc-wrapper -->
+
+  <!-- ── PWA Install Banner ── -->
+  <div id="install-banner" role="banner" aria-label="App installieren">
+    <span>◈ Als App installieren</span>
+    <button id="install-btn">Installieren</button>
+    <button id="dismiss-btn" aria-label="Schließen">✕</button>
+  </div>
+
+  <!-- App Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
